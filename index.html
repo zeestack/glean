@@ -89,7 +89,9 @@ footer{background:#171323;color:white;padding:58px 0 30px}
 .cap{border-top:1px solid #ffffff25;padding-top:26px;margin-top:40px;font-size:13px;color:#cec7dd}
 .cap img{display:block}
 .badges{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-@media(max-width:390px){.badges{gap:8px}.badges img{max-width:42vw;height:auto}}
+.badges img{max-width:100%;height:auto}
+.badges .directory{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
+@media(max-width:700px){.badges{display:grid;width:min(100%,340px);grid-template-columns:1fr 1fr;justify-items:center;gap:8px 12px}.badges a{min-width:0}}
 @media(max-width:980px){.wrap{width:90%}.links{gap:20px}.float{right:-3%;top:63%}.device{width:84%;left:6%;top:14%}.strip{gap:20px}.split{gap:5%}.item{display:block}.storage img{width:78%}}
 @media(max-width:760px){.bar{height:74px}.bar .links{display:none}.logo{font-size:24px}.logo:before{width:36px;height:36px}.get{font-size:13px;padding:10px 16px;gap:5px}.hero,.split,.strip{grid-template-columns:1fr}.hero{text-align:center}.intro{padding:39px 0 0}.tag,.cta{justify-content:center}.intro p{margin:auto;font-size:17px;max-width:385px}h1{font-size:min(13.85vw,77px);margin:18px 0}.cta{margin-top:23px;gap:14px;flex-direction:column}.hint{font-size:13px}.stage{height:min(89vw,395px);margin:0 auto;width:min(100%,420px)}.device{width:70%;left:15%;top:11%;transform:rotate(6deg);padding:6px}.float{right:0;top:73%;font-size:14px;padding:10px 15px;border-radius:15px;text-align:left}.float svg{width:34px;height:34px}header{background:linear-gradient(#fbfaff 0%,#f8f4ff 40%,transparent 73%),var(--wave) 74% bottom/auto 62% no-repeat}.strip,.split{gap:32px}.item{display:grid}.item p{margin-top:2px}section{padding:58px 0}.split .tag{justify-content:start}.storage{height:min(96vw,420px)}.storage img{width:min(80%,310px)}#privacy .storage{order:2}.demo{min-height:356px}.row{font-size:14px}.row small{font-size:12px}#faq{gap:8px}.links{font-size:14px;flex-wrap:wrap}footer{padding-top:38px}.cap{margin-top:26px}.foot .links{width:100%}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -125,6 +127,8 @@ footer{background:#171323;color:white;padding:58px 0 30px}
 <div class="badges">
 <a href="https://tools.cafe/p/glean" target="_blank" rel="noopener noreferrer"><img src="https://tools.cafe/b/light.svg" width="144" height="45" alt="Listed on tools.cafe"></a>
 <a href="https://productwatch.io/products/glean?utm_source=badge" target="_blank" rel="noopener noreferrer"><img src="https://productwatch.io/backend/api/v1/badge/featured?productId=c1ea3e33-3f47-4b56-8c44-282063a9f9ac&darkMode=false" width="178" height="37" alt="Glean on ProductWatch"></a>
+<a href="https://www.launchit.site/launches/glean" target="_blank" rel="noopener"><img src="https://www.launchit.site/badges/launchit-light.svg" alt="Glean on Launchit" width="140" height="38"></a>
+<a class="directory" href="https://twelve.tools" target="_blank" rel="noopener">Twelve Tools</a>
 </div></div></div></footer>
 <script>
 const query=document.querySelector('#query'),rows=[...document.querySelectorAll('.row')];
