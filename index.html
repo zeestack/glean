@@ -1,396 +1,136 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" type="image/png" href="icon.png" />
-<link rel="apple-touch-icon" href="icon.png" />
-<title>Glean — Private document scanner for iPhone</title>
-<meta name="description" content="Glean turns your iPhone into a private document scanner. Crisp, searchable PDFs kept on your device — and in your Google Drive only if you choose." />
-<meta property="og:title" content="Glean — Private document scanner for iPhone" />
-<meta property="og:description" content="Scan to crisp, searchable PDFs. Everything stays on your device. No servers ever see your documents." />
-<meta property="og:image" content="icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glean — Offline document scanner for iPhone</title>
+<meta name="description" content="Scan receipts, forms and notes into searchable PDFs on your iPhone. Glean recognizes text offline. Save in Files or choose Google Drive.">
+<meta name="theme-color" content="#faf9ff">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://products.techfoundry.digital/glean/">
+<meta property="og:title" content="Glean — Offline document scanner for iPhone">
+<meta property="og:description" content="Scan receipts, forms and notes into searchable PDFs on your iPhone. Glean recognizes text offline.">
+<meta property="og:image" content="https://products.techfoundry.digital/glean/icon.png">
+<meta property="og:url" content="https://products.techfoundry.digital/glean/">
 <style>
-  :root{
-    --ground:#F2ECFB;
-    --ground-2:#EAE1F8;
-    --ink:#16121F;
-    --card:#FFFFFF;
-    --muted:#6A6479;
-    --violet:#6326C2;
-    --violet-2:#8B4FE6;
-    --violet-deep:#3E157F;
-    --scan:#2F6FE0;        /* the app's "detection" capture-bracket blue */
-    --line:rgba(99,38,194,.13);
-    --maxw:1140px;
-    --r:22px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;color:var(--ink);
-    background:
-      radial-gradient(120% 80% at 85% -10%, rgba(139,79,230,.20), transparent 55%),
-      radial-gradient(100% 70% at -10% 0%, rgba(47,111,224,.12), transparent 50%),
-      var(--ground);
-    font-family:"Hanken Grotesk",system-ui,sans-serif;
-    -webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden;
-  }
-  /* faint scanner-alignment grid texture */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(rgba(99,38,194,.10) 1px,transparent 1.4px);
-    background-size:24px 24px;
-    -webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);
-    mask-image:linear-gradient(to bottom,#000,transparent 75%);
-  }
-  a{color:inherit}
-  img{display:block;max-width:100%}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px}
-  .eyebrow{
-    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
-    letter-spacing:.22em;text-transform:uppercase;color:var(--violet);
-    display:inline-flex;align-items:center;gap:9px;
-  }
-  .eyebrow::before{content:"";width:18px;height:1.5px;background:var(--violet);opacity:.6}
-
-  .mark{
-    width:36px;height:36px;border-radius:11px;flex:none;display:block;
-    background:#5E22BC url("icon.png") center/cover no-repeat;
-    box-shadow:0 6px 16px -6px rgba(99,38,194,.6);
-  }
-  .mark span{display:none}
-
-  /* ---------- nav ---------- */
-  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px) saturate(1.2);
-    background:color-mix(in srgb,var(--ground) 72%,transparent);
-    border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;gap:14px;height:70px}
-  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em}
-  nav .links{margin-left:auto;display:flex;gap:30px;align-items:center;font-size:15px;font-weight:600}
-  nav .links a{text-decoration:none;color:var(--muted);transition:color .18s}
-  nav .links a:hover{color:var(--ink)}
-  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff!important;
-    padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:700;text-decoration:none;
-    transition:transform .18s,box-shadow .18s}
-  .pill:hover{transform:translateY(-1px);box-shadow:0 12px 24px -12px rgba(22,18,31,.6)}
-
-  /* ---------- hero ---------- */
-  .hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;
-    padding:clamp(48px,8vw,96px) 26px clamp(56px,8vw,104px)}
-  h1{font-size:clamp(44px,7vw,80px);line-height:.98;letter-spacing:-.045em;font-weight:900;margin:22px 0 0}
-  h1 em{font-style:normal;background:linear-gradient(115deg,var(--violet),var(--violet-2));
-    -webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede{font-size:clamp(17px,1.6vw,21px);color:var(--muted);max-width:34ch;margin:24px 0 0;line-height:1.5}
-  .cta-row{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap}
-  .badge{display:inline-flex;align-items:center;gap:12px;
-    background:linear-gradient(120deg,#221a33,#16121f);color:#fff;
-    font-weight:700;padding:15px 24px;border-radius:16px;text-decoration:none;
-    box-shadow:0 18px 40px -16px rgba(22,18,31,.7),inset 0 1px 0 rgba(255,255,255,.08);
-    transition:transform .2s}
-  .badge:hover{transform:translateY(-2px)}
-  .badge small{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:10.5px;opacity:.75;display:block;letter-spacing:.1em;text-transform:uppercase}
-  .badge b{font-size:17px;line-height:1.15}
-  .note{font-size:13.5px;color:var(--muted);font-family:"JetBrains Mono",monospace;letter-spacing:.03em}
-  .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px}
-  .trust span{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted);
-    display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
-  .trust span b{color:var(--violet);font-weight:600}
-
-  /* phone + scanner framing */
-  .stage{position:relative;justify-self:center;width:min(330px,78vw)}
-  .stage .glow{position:absolute;inset:-18% -14%;z-index:0;
-    background:radial-gradient(55% 50% at 55% 38%,rgba(139,79,230,.6),transparent 70%);filter:blur(10px)}
-  .brackets{position:absolute;inset:-26px;z-index:3;pointer-events:none}
-  .brackets i{position:absolute;width:34px;height:34px;border:2.5px solid var(--scan);opacity:.85}
-  .brackets i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
-  .brackets i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
-  .brackets i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 6px}
-  .brackets i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 6px 0}
-  .phone{position:relative;z-index:1;width:100%;border-radius:42px;padding:11px;
-    background:linear-gradient(160deg,#241c33,#100d18);
-    box-shadow:0 50px 90px -34px rgba(40,16,90,.6),0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.08)}
-  .phone img{width:100%;border-radius:32px}
-  .phone .scanline{position:absolute;left:11px;right:11px;height:46px;z-index:2;border-radius:32px;pointer-events:none;
-    background:linear-gradient(to bottom,transparent,rgba(47,111,224,.0) 20%,rgba(47,111,224,.28),rgba(120,170,255,.55),rgba(47,111,224,.28),transparent);
-    box-shadow:0 0 24px rgba(47,111,224,.5);
-    animation:scan 4.2s cubic-bezier(.65,0,.35,1) infinite}
-  @keyframes scan{0%{top:14px;opacity:0}12%{opacity:1}50%{top:calc(100% - 60px);opacity:1}62%{opacity:0}100%{top:14px;opacity:0}}
-  .chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:8px;
-    background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);
-    padding:10px 14px;border-radius:13px;font-size:13px;font-weight:700;
-    box-shadow:0 16px 30px -16px rgba(40,16,90,.5)}
-  .chip svg{width:16px;height:16px}
-  .chip.a{top:14%;left:-16%}
-  .chip.b{bottom:16%;right:-14%}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:#3CA890;box-shadow:0 0 0 4px rgba(60,168,144,.18)}
-
-  /* ---------- section scaffolding ---------- */
-  section{padding:clamp(64px,9vw,108px) 0}
-  .head{max-width:34ch}
-  .head h2{font-size:clamp(30px,4.4vw,48px);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:14px 0 0}
-  .head p{color:var(--muted);font-size:18px;margin:16px 0 0}
-
-  /* ---------- bento features ---------- */
-  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;
-    position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
-  .card:hover{transform:translateY(-5px);box-shadow:0 30px 60px -34px rgba(40,16,90,.4)}
-  .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,rgba(99,38,194,.14),rgba(47,111,224,.12));
-    display:grid;place-items:center;margin-bottom:20px}
-  .ic svg{width:25px;height:25px;stroke:var(--violet);stroke-width:1.9;fill:none}
-  .card h3{font-size:21px;font-weight:800;margin:0 0 9px;letter-spacing:-.015em}
-  .card p{margin:0;color:var(--muted);font-size:15.5px}
-
-  /* ---------- how it works ---------- */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:52px;counter-reset:s}
-  .step{position:relative;padding-top:30px;border-top:2px solid var(--line)}
-  .step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:-2px;left:0;
-    font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--violet);
-    background:var(--ground);padding-right:14px;transform:translateY(-50%)}
-  .step h3{font-size:22px;font-weight:800;letter-spacing:-.015em;margin:0 0 8px}
-  .step p{margin:0;color:var(--muted);font-size:15.5px}
-
-  /* ---------- privacy band ---------- */
-  .band{position:relative;overflow:hidden;border-radius:34px;text-align:center;color:#fff;
-    padding:clamp(48px,7vw,86px) clamp(26px,5vw,72px);
-    background:linear-gradient(150deg,#4A1A9E 0%,#6326C2 45%,#2A1257 100%)}
-  .band::before{content:"";position:absolute;inset:0;opacity:.4;
-    background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:26px 26px;
-    -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
-  .band .eyebrow{color:rgba(255,255,255,.85)}
-  .band .eyebrow::before{background:rgba(255,255,255,.7)}
-  .shield{position:relative;width:64px;height:64px;margin:0 auto 22px;border-radius:18px;
-    display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
-  .shield svg{width:30px;height:30px;stroke:#fff;stroke-width:1.8;fill:none}
-  .band h2{position:relative;font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.03em;
-    font-weight:800;margin:0 auto;max-width:20ch}
-  .band p{position:relative;color:rgba(255,255,255,.88);font-size:18px;max-width:50ch;margin:20px auto 0}
-  .pgrid{position:relative;display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:30px}
-  .pgrid span{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.04em;
-    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
-    padding:8px 14px;border-radius:999px}
-
-  /* ---------- gallery ---------- */
-  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
-  .gframe{position:relative;border-radius:32px;padding:9px;
-    background:linear-gradient(160deg,#241c33,#100d18);
-    box-shadow:0 36px 70px -38px rgba(40,16,90,.5)}
-  .gframe img{width:100%;border-radius:24px}
-  .cap{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);
-    text-align:center;margin-top:16px;letter-spacing:.05em}
-
-  /* ---------- final cta ---------- */
-  .final{text-align:center}
-  .final h2{font-size:clamp(32px,5vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:900;margin:0 auto;max-width:18ch}
-  .final .cta-row{justify-content:center;margin-top:34px}
-
-  /* ---------- footer ---------- */
-  footer{background:var(--ink);color:#cfc8db;margin-top:clamp(40px,6vw,80px)}
-  footer .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:46px;padding-bottom:18px}
-  footer .brand{color:#fff;font-size:18px}
-  footer .links{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:600}
-  footer .links a{color:#b3aac6;text-decoration:none;transition:color .18s}
-  footer .links a:hover{color:#fff}
-  .built{font-family:"JetBrains Mono",monospace;font-size:12px;color:#8b83a0;width:100%;
-    letter-spacing:.03em;padding-bottom:40px;border-top:1px solid rgba(255,255,255,.08);padding-top:22px;margin-top:14px}
-
-  footer .built{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-  footer .tools-cafe{flex:none;border-radius:7px}
-  footer .tools-cafe:focus-visible{outline:2px solid #fff;outline-offset:4px}
-
-  /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(22px)}
-  .reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-
-  @media (max-width:880px){
-    .hero .wrap{grid-template-columns:1fr;text-align:center}
-    .lede{margin-left:auto;margin-right:auto}.cta-row,.trust{justify-content:center}
-    .head{margin:0 auto;text-align:center}
-    .bento{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr;gap:34px}
-    .gallery{grid-template-columns:1fr;max-width:340px;margin-inline:auto}
-    .chip.a{left:-4%}.chip.b{right:-2%}
-    nav .links a:not(.pill){display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{scroll-behavior:auto;animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-  }
-</style>
-</head>
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#171323;--purple:#6b32cf;--dim:#534f61;--wave:url(wave.webp);--icon:url(icon.png)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);letter-spacing:-.022em}
+a{color:inherit;text-decoration:none}a:hover{color:var(--purple)}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #985aff;outline-offset:5px}
+button,input{font:inherit;color:inherit}button,summary{cursor:pointer}
+.wrap{width:min(1140px,86%);margin:auto}
+.flex,.logo,.bar,.links,.cta,.store,.tag,.mini,.foot,.cap,.row{display:flex;align-items:center}
+.bar,.foot,.cap{justify-content:space-between}
+header{background:linear-gradient(95deg,#fcfbff 0%,#faf8ffce 27%,transparent 65%),var(--wave) center/cover;overflow:hidden}
+.bar{height:92px;position:relative;z-index:3}
+.logo{gap:11px;font-size:29px;font-weight:760;letter-spacing:-.055em}
+.logo:before,.mini:before{content:"";background:var(--icon) center/cover;width:42px;height:42px;border-radius:24%;box-shadow:0 4px 12px #45169420}
+.links{gap:36px;font-size:15px;font-weight:540}
+.get,.store{background:#171321;color:white;border-radius:50px;font-size:14px;font-weight:600;padding:12px 21px;transition:.25s}
+.get:hover,.store:hover{color:white;background:#5422ad;transform:translateY(-2px)}
+.get{display:flex;align-items:center;gap:10px}
+.get svg{width:20px;height:20px}
+.hero{display:grid;grid-template-columns:55% 45%;align-items:center;min-height:clamp(585px,48vw,700px);position:relative}
+.intro{padding:60px 0 92px;z-index:1}
+.tag{gap:9px;font-size:14px;font-weight:600;color:#6132ac}
+.tag svg,.item svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(65px,7.05vw,101px);line-height:1.015;letter-spacing:-.045em;margin:25px 0;font-weight:775}
+em{font-style:normal;color:var(--purple);background:linear-gradient(110deg,#5220b9,#9041eb);background-clip:text;-webkit-text-fill-color:transparent}
+p{color:var(--dim);font-size:18px;line-height:1.6}
+.intro p{max-width:480px;font-size:clamp(18px,1.54vw,22px);line-height:1.5}
+.cta{gap:25px;margin-top:34px}
+.store{padding:11px 20px 12px 15px;gap:7px;border-radius:14px;line-height:1.04;width:max-content;white-space:nowrap}
+.store svg{width:38px;height:38px}
+.store small{display:block;font-size:11.5px;letter-spacing:.01em;font-weight:480}
+.store b{font-size:23px;font-weight:575;letter-spacing:-.04em}
+.hint{font-size:14px;color:#565160}
+.stage{height:100%;position:relative}
+.device{position:absolute;top:8%;left:13%;width:72%;padding:9px;border:3px solid #817a8f;border-radius:15% / 7.3%;background:#14101a;box-shadow:inset 1px 1px 2px #fff9,0 0 0 1px #322940,5px 3px 0 #a6a0b5,7px 5px 0 #433951,18px 32px 52px #38127444;transform:rotate(9deg)}
+.device:after{content:"";position:absolute;width:29%;height:3.6%;left:35.5%;top:2.55%;border-radius:50px;background:#08070b}
+.device img{width:100%;display:block;border-radius:13% / 6%}
+.float{position:absolute;right:-4%;top:61%;padding:13px 20px 13px 14px;gap:13px;background:#fffc;backdrop-filter:blur(16px);box-shadow:0 10px 34px #29125524;border:1px solid #fff;border-radius:20px;font-weight:640;font-size:16px}
+.float small{display:block;font-size:13px;color:#5a5669;font-weight:450}
+.float svg{width:42px;height:42px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);padding:44px 0;gap:5%}
+.item{display:grid;grid-template-columns:auto 1fr;column-gap:16px}
+.item svg{grid-row:span 2;color:var(--purple);width:29px;height:29px}
+.item h3{font-size:19px;letter-spacing:-.045em;font-weight:650}
+.item p{font-size:15px;margin-top:6px}
+section{padding:100px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.tint{background:#f7f5fc}
+h2{font-size:clamp(38px,4.25vw,63px);line-height:1.06;font-weight:715;letter-spacing:-.04em;margin:17px 0 22px}
+.demo{background:linear-gradient(145deg,#e8defd,#c7b4f6);border-radius:34px;padding:clamp(20px,3vw,52px);min-height:385px}
+.demo label{font-size:14px;font-weight:630;color:#452780}
+input{display:block;width:100%;border:0;border-radius:14px;padding:16px;margin:12px 0 19px;background:white;font-size:16px}
+.row{background:#ffffffea;border-radius:15px;gap:14px;padding:15px;margin-top:9px;line-height:1.4}
+.row[hidden]{display:none}
+.row small{display:block;color:#5d596a;margin-top:3px}
+.row:before{content:'PDF';color:#7536c6;background:#eee6ff;font-size:12px;font-weight:730;border-radius:7px;padding:12px 7px}
+.example{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+.example button{border:1px solid #cec4e6;color:#58319b;border-radius:30px;font-size:14px;padding:8px 16px;background:white}
+.example button:hover{background:#ede4ff}
+mark{background:#e7d5ff;color:inherit;border-radius:3px}
+#result{font-size:14px;margin-top:12px;color:#412771}
+.storage{height:440px;border-radius:34px;overflow:hidden;background:var(--wave) 75% center/cover;display:flex;justify-content:center;align-items:flex-start;padding:48px 0 0}
+.storage img{width:66%;border-radius:38px;box-shadow:0 18px 45px #44218d45;border:7px solid #211b2e}
+.more{display:inline-block;color:var(--purple);font-weight:620;margin-top:22px}
+#faq{border-top:1px solid #e8e4ef;align-items:start}
+details{border-bottom:1px solid #ddd7e8;padding:22px 0}
+summary{font-size:19px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:27px;font-weight:420;color:var(--purple)}
+details[open] summary:after{content:'−'}details p{margin-top:12px;font-size:16px}
+footer{background:#171323;color:white;padding:58px 0 30px}
+.foot,.cap{flex-wrap:wrap;gap:22px}
+.foot a:hover,.cap a:hover{color:#c9a9ff}
+.cap{border-top:1px solid #ffffff25;padding-top:26px;margin-top:40px;font-size:13px;color:#cec7dd}
+.cap img{display:block}
+@media(max-width:980px){.wrap{width:90%}.links{gap:20px}.float{right:-3%;top:63%}.device{width:84%;left:6%;top:14%}.strip{gap:20px}.split{gap:5%}.item{display:block}.storage img{width:78%}}
+@media(max-width:760px){.bar{height:74px}.bar .links{display:none}.logo{font-size:24px}.logo:before{width:36px;height:36px}.get{font-size:13px;padding:10px 16px;gap:5px}.hero,.split,.strip{grid-template-columns:1fr}.hero{text-align:center}.intro{padding:39px 0 0}.tag,.cta{justify-content:center}.intro p{margin:auto;font-size:17px;max-width:385px}h1{font-size:min(13.85vw,77px);margin:18px 0}.cta{margin-top:23px;gap:14px;flex-direction:column}.hint{font-size:13px}.stage{height:min(89vw,395px);margin:0 auto;width:min(100%,420px)}.device{width:70%;left:15%;top:11%;transform:rotate(6deg);padding:6px}.float{right:0;top:73%;font-size:14px;padding:10px 15px;border-radius:15px;text-align:left}.float svg{width:34px;height:34px}header{background:linear-gradient(#fbfaff 0%,#f8f4ff 40%,transparent 73%),var(--wave) 74% bottom/auto 62% no-repeat}.strip,.split{gap:32px}.item{display:grid}.item p{margin-top:2px}section{padding:58px 0}.split .tag{justify-content:start}.storage{height:min(96vw,420px)}.storage img{width:min(80%,310px)}#privacy .storage{order:2}.demo{min-height:356px}.row{font-size:14px}.row small{font-size:12px}#faq{gap:8px}.links{font-size:14px;flex-wrap:wrap}footer{padding-top:38px}.cap{margin-top:26px}.foot .links{width:100%}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style></head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="./" style="text-decoration:none"><span class="mark"></span>Glean</a>
-    <div class="links">
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#privacy">Privacy</a>
-      <a href="support.html">Support</a>
-      <a class="pill" href="https://apps.apple.com/app/id6782263456" target="_blank" rel="noopener">Get the app</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <span class="eyebrow reveal">Document scanner · by TechFoundry</span>
-      <h1 class="reveal">Scan anything.<br /><em>Keep it yours.</em></h1>
-      <p class="lede reveal">Glean turns your iPhone into a private document scanner — crisp, searchable PDFs, processed entirely on your device.</p>
-      <div class="cta-row reveal" id="get">
-        <a class="badge" href="https://apps.apple.com/app/id6782263456" target="_blank" rel="noopener">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg>
-          <span><small>Download on the</small><b>App Store</b></span>
-        </a>
-        <span class="note">For iPhone</span>
-      </div>
-      <div class="trust reveal">
-        <span><b>100%</b> on‑device</span>
-        <span><b>0</b> servers</span>
-        <span><b>Free</b> · no account required to scan</span>
-      </div>
-    </div>
-
-    <div class="stage reveal">
-      <div class="glow"></div>
-      <div class="brackets"><i></i><i></i><i></i><i></i></div>
-      <div class="chip a"><span class="dot"></span>On device</div>
-      <div class="chip b">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#6326C2" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
-        Searchable PDF
-      </div>
-      <div class="phone">
-        <div class="scanline"></div>
-        <img src="home.png" alt="Glean home screen showing a library of scanned documents" />
-      </div>
-    </div>
-  </div>
-</header>
-
-<section id="features">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">What it does</span>
-      <h2>From paper to searchable PDF — without leaving your phone.</h2>
-    </div>
-    <div class="bento">
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></svg></div>
-        <h3>Scan &amp; clean up</h3>
-        <p>Automatic edge detection and perspective correction. One‑tap Clean up removes shadows and glare, whitens the page, and sharpens the text.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h9l5 5v11H6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5"/><path d="M9 13h6M9 16h6"/></svg></div>
-        <h3>Searchable PDFs</h3>
-        <p>On‑device text recognition makes every scan searchable — find and copy the text inside, no internet required.</p>
-      </div>
-      <div class="card reveal">
-        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10.5 18h3"/></svg></div>
-        <h3>Your storage, your choice</h3>
-        <p>Every scan is saved on your device — even visible in the Files app. Connect Google Drive only if you want a cloud copy, organized into a folder you control. Turn it off anytime.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="how" style="padding-top:0">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>Three taps from a stack of paper to a tidy PDF.</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><h3>Scan</h3><p>Point your camera. Glean finds the edges, straightens the page, and captures multiple pages in a row.</p></div>
-      <div class="step reveal"><h3>Recognize</h3><p>Text is read on‑device and layered into the PDF, so the document is searchable the moment it's made.</p></div>
-      <div class="step reveal"><h3>Save</h3><p>Keep it on your iPhone, share it, or send a copy to your Google Drive folder — your call, every time.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="privacy">
-  <div class="wrap">
-    <div class="band reveal">
-      <div class="shield"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <span class="eyebrow">Private by design</span>
-      <h2>No servers ever see your documents.</h2>
-      <p>Scanning and text recognition happen entirely on your iPhone. No analytics, no tracking, no backend that touches your files. Sign in with Apple or Google, and delete your account and data anytime.</p>
-      <div class="pgrid">
-        <span>On‑device OCR</span><span>No tracking</span><span>Apple &amp; Google sign‑in</span><span>Delete anytime</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="head reveal">
-      <span class="eyebrow">A look inside</span>
-      <h2>Calm, fast, and out of your way.</h2>
-    </div>
-    <div class="gallery">
-      <div class="reveal"><div class="gframe"><img src="signin.png" alt="Glean sign-in screen with Sign in with Apple and Continue with Google" /></div><div class="cap">SIGN IN · APPLE OR GOOGLE</div></div>
-      <div class="reveal"><div class="gframe"><img src="home.png" alt="Glean library of scanned documents" /></div><div class="cap">YOUR LIBRARY · ON DEVICE</div></div>
-      <div class="reveal"><div class="gframe"><img src="cloud.png" alt="Glean storage settings showing on-device and optional Google Drive" /></div><div class="cap">ON DEVICE + OPTIONAL DRIVE</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="final">
-  <div class="wrap reveal">
-    <span class="eyebrow" style="justify-content:center">Get Glean</span>
-    <h2>Your documents, scanned and yours.</h2>
-    <div class="cta-row">
-      <a class="badge" href="https://apps.apple.com/app/id6782263456" target="_blank" rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg>
-        <span><small>Download on the</small><b>App Store</b></span>
-      </a>
-      <span class="note">For iPhone</span>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <a class="brand" href="./" style="text-decoration:none"><span class="mark"></span>Glean</a>
-    <div class="links">
-      <a href="privacy.html">Privacy</a>
-      <a href="support.html">Support</a>
-      <a href="mailto:zahid@tech-foundry.com">Contact</a>
-    </div>
-    <div class="built">
-      <span>Glean developed and designed by Zahid Hussain at TechFoundry · © 2026</span>
-      <a class="tools-cafe" href="https://tools.cafe/p/glean" target="_blank" rel="noopener noreferrer">
-        <img src="https://tools.cafe/b/light.svg" alt="Listed on tools.cafe" width="144" height="45" referrerpolicy="no-referrer" />
-      </a>
-    </div>
-  </div>
-</footer>
-
+<header><nav class="wrap bar" aria-label="Main"><a class="logo" href="#top">Glean</a><div class="links"><a href="#features">Features</a><a href="#how">Try search</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div><a class="get" href="https://apps.apple.com/app/id6782263456"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg> Get Glean</a></nav>
+<div class="wrap hero" id="top"><div class="intro">
+<div class="tag"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z M8.5 11.5l2.5 2.5 5-5"/></svg>Private document scanner for iPhone</div>
+<h1>Scan offline.<br><em>Find it fast.</em></h1>
+<p>Turn receipts, notes and paperwork into searchable PDFs. Glean reads the text right on your iPhone, even in airplane mode.</p>
+<div class="cta" id="get"><a class="store" href="https://apps.apple.com/app/id6782263456"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><span class="hint">No account needed to scan</span></div>
+</div><div class="stage"><div class="device"><img src="home.png" alt="Glean’s document library on iPhone" width="560" style="height:auto"></div>
+<div class="float flex"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#eee4ff"/><path d="M13 11h11l5 5v14H13Z M23 11v6h6 M17 21h8m-8 4h6" stroke="#7534d4" stroke-width="1.8" stroke-linejoin="round"/></svg><div>Searchable PDF<small>Saved on iPhone</small></div></div></div></header>
+<main><div class="wrap strip" id="features">
+<div class="item"><svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M5 12h14"/></svg><h3>Clean up every page</h3><p>Straighten pages and reduce shadows and glare with a tap.</p></div>
+<div class="item"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><h3>Search inside scans</h3><p>Find and copy words from your PDFs without an internet connection.</p></div>
+<div class="item"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>Choose where to save</h3><p>Keep scans in Files or send a copy to your Google Drive.</p></div></div>
+<section class="tint" id="how"><div class="wrap split"><div><div class="tag">Interactive example</div><h2>Find a receipt by <em>store name.</em></h2><p>Try searching these sample scans by store, amount or item. The search runs in your browser.</p>
+<div class="example"><button>Maple</button><button>24.50</button><button>Notebook</button><button>Show all</button></div></div>
+<div class="demo"><label for="query">Search sample documents</label><input id="query" type="search" placeholder="Try “Maple”" autocomplete="off">
+<div class="row"><div><b>Maple Street Café</b><small>Coffee and lunch · $24.50</small></div></div>
+<div class="row"><div><b>Stationery receipt</b><small>Notebook and pens · $18.75</small></div></div>
+<div class="row"><div><b>Train ticket</b><small>Maple Junction to Toronto · $42.00</small></div></div>
+<div id="result" role="status">3 sample documents</div></div></div></section>
+<section class="wrap split" id="privacy"><div class="storage"><img loading="lazy" src="cloud.png" alt="Glean storage settings for on-device files and optional Google Drive"></div><div><div class="tag">Privacy</div><h2>Your scans stay <em>with you.</em></h2><p>Glean recognizes text on your iPhone. Your PDFs stay on the device unless you share them or choose a Google Drive folder for copies.</p><a class="more" href="https://products.techfoundry.digital/glean/privacy.html">Read the privacy policy ↗</a></div></section>
+<section id="faq" class="wrap split"><div><h2>Questions?</h2><a class="more" href="https://products.techfoundry.digital/glean/support.html">Get support ↗</a></div>
+<div><details><summary>Can I scan multiple pages?</summary><p>Yes. Capture each page in sequence and save them together in one searchable PDF.</p></details>
+<details><summary>How does offline search work?</summary><p>Glean uses on-device text recognition to add a searchable layer to your PDF. You can find and copy the text even in airplane mode.</p></details>
+<details><summary>Do I need a Google account?</summary><p>No. You can scan without an account. Connect Google Drive only if you want to save a copy there.</p></details>
+<details><summary>Where can I find my scans?</summary><p>Open your library in Glean or look in the Files app on your iPhone.</p></details></div></section></main>
+<footer><div class="wrap"><div class="foot"><a href="#top" class="logo">Glean</a><div class="links"><a href="https://products.techfoundry.digital/glean/privacy.html">Privacy</a><a href="https://products.techfoundry.digital/glean/support.html">Support</a><a href="mailto:zahid@tech-foundry.com">Contact</a></div><a class="store" href="https://apps.apple.com/app/id6782263456"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg><span><small>Download on the</small><b>App Store</b></span></a></div>
+<div class="cap"><span>© 2026 Glean · Built by Zahid Hussain at <a href="https://techfoundry.digital/">TechFoundry</a></span><a href="https://tools.cafe/p/glean" target="_blank" rel="noopener noreferrer"><img src="https://tools.cafe/b/light.svg" width="144" height="45" alt="Listed on tools.cafe"></a></div></div></footer>
 <script>
-  (function(){
-    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-    if(rm || !('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){
-          var sibs = Array.prototype.slice.call(en.target.parentNode.children).filter(function(c){return c.classList.contains('reveal')});
-          var i = sibs.indexOf(en.target);
-          en.target.style.transitionDelay = Math.max(0, i) * 80 + 'ms';
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
-      });
-    }, {threshold:.14, rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(e){io.observe(e)});
-  })();
-</script>
-
-</body>
-</html>
+const query=document.querySelector('#query'),rows=[...document.querySelectorAll('.row')];
+const original=rows.map(row=>[...row.querySelectorAll('b,small')].map(el=>el.textContent));
+function search(){
+ const term=query.value.trim().toLowerCase();let count=0;
+ rows.forEach((row,i)=>{let found=false;row.querySelectorAll('b,small').forEach((el,k)=>{
+ const t=original[i][k],at=term?t.toLowerCase().indexOf(term):-1;
+ el.textContent=t;
+ if(at>=0){found=true;const m=document.createElement('mark');m.textContent=t.slice(at,at+term.length);el.replaceChildren(t.slice(0,at),m,t.slice(at+term.length))}
+ });row.hidden=!!term&&!found;if(!row.hidden)count++});
+ document.querySelector('#result').textContent=count?count+' sample document'+(count===1?'':'s'):'No matches. Try “Maple” or “Notebook”.'
+}
+query.addEventListener('input',search);document.querySelectorAll('.example button').forEach((button,i)=>button.onclick=()=>{query.value=i===3?'':button.textContent;search()})
+</script><!-- Inter font license: Inter-LICENSE.txt --></body></html>
