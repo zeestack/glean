@@ -91,10 +91,28 @@ footer{background:#171323;color:white;padding:58px 0 30px}
 .badges{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .badges img{max-width:100%;height:auto}
 .badges .directory{color:inherit;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
-@media(max-width:700px){.badges{display:grid;width:min(100%,340px);grid-template-columns:1fr 1fr;justify-items:center;gap:8px 12px}.badges a{min-width:0}}
+@media(max-width:700px){.badges{display:grid;width:min(100%,340px);grid-template-columns:1fr 1fr;justify-items:center;gap:8px 12px}.badges a{min-width:0;max-width:100%}}
 @media(max-width:980px){.wrap{width:90%}.links{gap:20px}.float{right:-3%;top:63%}.device{width:84%;left:6%;top:14%}.strip{gap:20px}.split{gap:5%}.item{display:block}.storage img{width:78%}}
 @media(max-width:760px){.bar{height:74px}.bar .links{display:none}.logo{font-size:24px}.logo:before{width:36px;height:36px}.get{font-size:13px;padding:10px 16px;gap:5px}.hero,.split,.strip{grid-template-columns:1fr}.hero{text-align:center}.intro{padding:39px 0 0}.tag,.cta{justify-content:center}.intro p{margin:auto;font-size:17px;max-width:385px}h1{font-size:min(13.85vw,77px);margin:18px 0}.cta{margin-top:23px;gap:14px;flex-direction:column}.hint{font-size:13px}.stage{height:min(89vw,395px);margin:0 auto;width:min(100%,420px)}.device{width:70%;left:15%;top:11%;transform:rotate(6deg);padding:6px}.float{right:0;top:73%;font-size:14px;padding:10px 15px;border-radius:15px;text-align:left}.float svg{width:34px;height:34px}header{background:linear-gradient(#fbfaff 0%,#f8f4ff 40%,transparent 73%),var(--wave) 74% bottom/auto 62% no-repeat}.strip,.split{gap:32px}.item{display:grid}.item p{margin-top:2px}section{padding:58px 0}.split .tag{justify-content:start}.storage{height:min(96vw,420px)}.storage img{width:min(80%,310px)}#privacy .storage{order:2}.demo{min-height:356px}.row{font-size:14px}.row small{font-size:12px}#faq{gap:8px}.links{font-size:14px;flex-wrap:wrap}footer{padding-top:38px}.cap{margin-top:26px}.foot .links{width:100%}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+/* Glean walkthrough */
+.watch{display:inline-flex;align-items:center;gap:9px;color:#5720b1;font-size:16px;font-weight:660;min-height:44px}
+.watch:hover,.youtube:hover{text-decoration:underline}
+.watch:before,.play:before{content:"";border:solid transparent;border-width:7px 0 7px 11px;border-left-color:currentColor}
+.cta{flex-wrap:wrap;row-gap:10px}
+.intro .hint{display:block;margin-top:10px}
+#walkthrough{padding:40px 0 clamp(48px,6vw,90px);max-width:1000px;scroll-margin-top:12px}
+.film-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.film-head h2{margin:0;font-size:clamp(32px,4vw,52px)}
+.youtube{font-weight:600;font-size:15px;color:var(--purple)}
+.player{background:#0a0c1e;position:relative;display:grid;place-items:center;aspect-ratio:16/9;box-shadow:0 14px 42px #21094a20;border-radius:clamp(12px,2vw,26px);overflow:hidden}
+.player img,.player iframe,.player>a{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player>a{display:grid;place-items:center}
+.player>a:focus-visible{outline-offset:-5px}
+.play{position:absolute;left:59.5%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;color:#fff;width:clamp(44px,11%,86px);aspect-ratio:1;background:#6631d6;border:2px solid #fff;border-radius:50%;box-shadow:0 4px 24px #14072f80}
+.play:before{margin-left:6%;border-width:12px 0 12px 19px}
+.player>a:hover .play{background:#5222bb}
+@media(max-width:760px){.cta{row-gap:6px}.intro .hint{margin-top:0}#walkthrough{padding-top:12px}.film-head{gap:7px}}
 </style></head>
 <body>
 <header><nav class="wrap bar" aria-label="Main"><a class="logo" href="#top">Glean</a><div class="links"><a href="#features">Features</a><a href="#how">Try search</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></div><a class="get" href="https://apps.apple.com/app/id6782263456"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg> Get Glean</a></nav>
@@ -102,13 +120,19 @@ footer{background:#171323;color:white;padding:58px 0 30px}
 <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5Z M8.5 11.5l2.5 2.5 5-5"/></svg>Private document scanner for iPhone</div>
 <h1>Scan offline.<br><em>Find it fast.</em></h1>
 <p>Turn receipts, notes and paperwork into searchable PDFs. Glean reads the text right on your iPhone, even in airplane mode.</p>
-<div class="cta" id="get"><a class="store" href="https://apps.apple.com/app/id6782263456"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><span class="hint">No account needed to scan</span></div>
+<div class="cta" id="get"><a class="store" href="https://apps.apple.com/app/id6782263456"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.3 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-.12-2.4.72-3.03.72-.62 0-1.59-.7-2.61-.68-1.34.02-2.58.78-3.27 1.98-1.4 2.42-.36 6 1 7.96.67.96 1.46 2.03 2.5 1.99 1-.04 1.39-.65 2.6-.65 1.21 0 1.56.65 2.62.63 1.08-.02 1.76-.97 2.42-1.94.76-1.11 1.07-2.19 1.09-2.24-.02-.01-2.09-.8-2.11-3.18zM14.5 6.2c.55-.67.92-1.6.82-2.53-.79.03-1.76.53-2.33 1.2-.51.58-.96 1.53-.84 2.43.88.07 1.79-.45 2.35-1.1z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="watch" href="#walkthrough">Watch the 48-second demo</a></div><span class="hint">No account needed to scan</span>
 </div><div class="stage"><div class="device"><img src="home.png" alt="Glean’s document library on iPhone" width="560" style="height:auto"></div>
 <div class="float flex"><svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#eee4ff"/><path d="M13 11h11l5 5v14H13Z M23 11v6h6 M17 21h8m-8 4h6" stroke="#7534d4" stroke-width="1.8" stroke-linejoin="round"/></svg><div>Searchable PDF<small>Saved on iPhone</small></div></div></div></div></header>
 <main><div class="wrap strip" id="features">
 <div class="item"><svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5m-8 0H3v-4M5 12h14"/></svg><h3>Clean up every page</h3><p>Straighten pages and reduce shadows and glare with a tap.</p></div>
 <div class="item"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><h3>Search inside scans</h3><p>Find and copy words from your PDFs without an internet connection.</p></div>
 <div class="item"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>Choose where to save</h3><p>Keep scans in Files or send a copy to your Google Drive.</p></div></div>
+<section id="walkthrough" class="wrap" aria-labelledby="demo-heading">
+<div class="film-head"><h2 id="demo-heading">See <em>Glean</em> in action</h2>
+<a class="youtube" href="https://www.youtube.com/watch?v=2kw_hb3oEd4" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a></div>
+<div class="player"><a href="https://www.youtube.com/watch?v=2kw_hb3oEd4" aria-label="Play the 48-second Glean walkthrough">
+<img loading="lazy" src="glean-demo.jpg" width="1920" height="1080" alt=""><span class="play" aria-hidden="true"></span></a></div>
+</section>
 <section class="tint" id="how"><div class="wrap split"><div><div class="tag">Interactive example</div><h2>Find a receipt by <em>store name.</em></h2><p>Try searching these sample scans by store, amount or item. The search runs in your browser.</p>
 <div class="example"><button>Maple</button><button>24.50</button><button>Notebook</button><button>Show all</button></div></div>
 <div class="demo"><label for="query">Search sample documents</label><input id="query" type="search" placeholder="Try “Maple”" autocomplete="off">
@@ -131,6 +155,19 @@ footer{background:#171323;color:white;padding:58px 0 30px}
 <a class="directory" href="https://twelve.tools" target="_blank" rel="noopener">Twelve Tools</a>
 </div></div></div></footer>
 <script>
+document.querySelector('#walkthrough .player a').addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const frame=document.createElement('iframe');
+ frame.title='Glean for iPhone — Find a receipt and save multi-page PDFs';
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+ frame.allowFullscreen=true;
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/2kw_hb3oEd4?autoplay=1&playsinline=1&rel=0';
+ event.currentTarget.replaceWith(frame);
+ frame.focus();
+});
+
 const query=document.querySelector('#query'),rows=[...document.querySelectorAll('.row')];
 const original=rows.map(row=>[...row.querySelectorAll('b,small')].map(el=>el.textContent));
 function search(){
