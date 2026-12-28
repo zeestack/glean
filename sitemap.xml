@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://products.techfoundry.digital/glean/</loc></url>
+  <url>
+    <loc>https://products.techfoundry.digital/glean/demo.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://products.techfoundry.digital/glean/glean-demo.jpg</video:thumbnail_loc>
+      <video:title>How to Find Receipts and Save Multi-Page PDFs in Glean</video:title>
+      <video:description>Watch this 48-second iPhone demo to find a receipt by title, adjust contrast, save multiple pages as a PDF and choose where to keep your scans.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/2kw_hb3oEd4</video:player_loc>
+      <video:duration>48</video:duration>
+      <video:publication_date>2026-12-28T12:34:31-08:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>
